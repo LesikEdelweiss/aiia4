@@ -1,0 +1,32 @@
+[package]
+name = "aiia4"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+description = "Fuzzy Mamdani drying-time estimator: Rust UI + Scheme inference (scheme-rs)"
+default-run = "aiia4"
+
+[features]
+default = ["gui"]
+# GUI вынесен за фичу, чтобы тесты нечёткой модели шли без дисплея и без
+# зависимостей egui/eframe (`cargo test --no-default-features`).
+gui = ["dep:eframe", "dep:egui_plot", "dep:egui_plot3d"]
+
+[dependencies]
+scheme-rs = "0.2.0"
+eframe = { version = "0.36.2", optional = true, default-features = false, features = ["glow", "default_fonts", "wayland", "x11"] }
+egui_plot = { version = "0.37", optional = true }
+egui_plot3d = { version = "0.1.0", optional = true }
+
+[[bin]]
+name = "aiia4"
+path = "src/main.rs"
+required-features = ["gui"]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+
+[[bin]]
+name = "aiia4-cli"
+path = "src/bin/cli.rs"
